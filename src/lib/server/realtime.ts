@@ -10,6 +10,20 @@ export interface SanitizedQueueBroadcast {
   updatedAt: string;
 }
 
+async function sendBroadcast(
+  admin: NonNullable<ReturnType<typeof createAdminSupabaseClient>>,
+  channelName: string,
+  event: string,
+  payload: Record<string, unknown>
+): Promise<void> {
+  const ch = admin.channel(channelName);
+  try {
+    await ch.httpSend(event, payload);
+  } finally {
+    await admin.removeChannel(ch);
+  }
+}
+
 /**
  * Emits strictly non-PII Supabase Realtime Broadcast signals so public trackers
  * and waiting-room displays refresh without exposing raw queue_tokens rows.
@@ -22,29 +36,17 @@ export async function broadcastQueueUpdate(
   const admin = createAdminSupabaseClient();
   if (!admin) return;
 
-  const sends: Array<Promise<unknown>> = [
-    admin.channel(`org:${orgId}:display`).send({
-      type: "broadcast",
-      event: "queue:changed",
-      payload,
-    }),
-    admin.channel(`org:${orgId}:staff`).send({
-      type: "broadcast",
-      event: "staff:sync",
-      payload,
-    }),
+  const sends: Array<Promise<void>> = [
+    sendBroadcast(admin, `org:${orgId}:display`, "queue:changed", { ...payload }),
+    sendBroadcast(admin, `org:${orgId}:staff`, "staff:sync", { ...payload }),
   ];
 
   if (tokenId) {
     sends.push(
-      admin.channel(`token:${tokenId}`).send({
-        type: "broadcast",
-        event: "token:updated",
-        payload: {
-          tokenId,
-          status: payload.status,
-          updatedAt: payload.updatedAt,
-        },
+      sendBroadcast(admin, `token:${tokenId}`, "token:updated", {
+        tokenId,
+        status: payload.status,
+        updatedAt: payload.updatedAt,
       })
     );
   }
