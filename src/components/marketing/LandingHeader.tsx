@@ -5,51 +5,49 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 
+const NAV_LINKS = [
+  { href: "#about", label: "About" },
+  { href: "#why-qflow", label: "Why QFLOW" },
+  { href: "#features", label: "Features" },
+  { href: "#how-it-works", label: "How It Works" },
+  { href: "#environments", label: "Use Cases" },
+  { href: "#preview", label: "Preview" },
+  { href: "#faq", label: "FAQ" },
+] as const;
+
 export function LandingHeader() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <BrandLogo href="/" />
+    <header className="sticky top-0 z-40 border-b border-outline-variant/60 bg-surface/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <BrandLogo href="/" size="sm" />
 
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
-          <a
-            href="#product"
-            className="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"
-          >
-            Product
-          </a>
-          <a
-            href="#features"
-            className="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"
-          >
-            Features
-          </a>
-          <a
-            href="#how-it-works"
-            className="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"
-          >
-            How It Works
-          </a>
-          <a
-            href="#use-cases"
-            className="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"
-          >
-            Use Cases
-          </a>
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-6 lg:flex"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-on-surface-variant transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden items-center gap-3 lg:flex">
           <Link
             href="/login"
-            className="inline-flex items-center justify-center min-h-10 px-4 py-2 rounded font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change whitespace-nowrap"
+            className="inline-flex h-9 items-center justify-center rounded-lg px-3.5 text-sm font-medium text-on-surface transition-colors hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            Login
+            Sign In
           </Link>
           <Link
             href="/login?mode=signup"
-            className="inline-flex items-center justify-center min-h-10 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change whitespace-nowrap"
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-on-primary shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Get Started
           </Link>
@@ -57,55 +55,53 @@ export function LandingHeader() {
 
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-landing-nav"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface transition-colors hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
         >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileMenuOpen ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
         </button>
       </div>
 
-      {mobileOpen ? (
-        <div className="lg:hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-4 flex flex-col gap-3">
-          <a
-            href="#product"
-            onClick={() => setMobileOpen(false)}
-            className="font-body text-body-md text-on-surface py-1.5"
+      {mobileMenuOpen ? (
+        <div
+          id="mobile-landing-nav"
+          className="border-t border-outline-variant/60 bg-surface px-4 pb-5 pt-3 lg:hidden"
+        >
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-col space-y-1"
           >
-            Product
-          </a>
-          <a
-            href="#features"
-            onClick={() => setMobileOpen(false)}
-            className="font-body text-body-md text-on-surface py-1.5"
-          >
-            Features
-          </a>
-          <a
-            href="#how-it-works"
-            onClick={() => setMobileOpen(false)}
-            className="font-body text-body-md text-on-surface py-1.5"
-          >
-            How It Works
-          </a>
-          <a
-            href="#use-cases"
-            onClick={() => setMobileOpen(false)}
-            className="font-body text-body-md text-on-surface py-1.5"
-          >
-            Use Cases
-          </a>
-          <div className="flex items-center gap-3 pt-2 border-t border-outline-variant">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface transition-colors hover:bg-surface-container-low"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="mt-4 grid grid-cols-2 gap-3 border-t border-outline-variant/60 pt-4">
             <Link
               href="/login"
-              className="flex-1 text-center min-h-10 px-4 py-2 rounded border border-outline-variant font-label text-label-md text-on-surface"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest px-4 text-sm font-medium text-on-surface transition-colors hover:bg-surface-container-low"
             >
-              Login
+              Sign In
             </Link>
             <Link
               href="/login?mode=signup"
-              className="flex-1 text-center min-h-10 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-on-primary transition-colors hover:bg-primary/90"
             >
               Get Started
             </Link>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="QFLOW">
+  <title>QFLOW</title>
+  <path fill="#183B2B" d="M32 5A27 27 0 1 1 8.62 45.5A5 5 0 0 1 17.28 40.5A17 17 0 1 0 32 15A5 5 0 0 1 32 5Z"/>
+  <circle fill="#6A8D73" cx="10.34" cy="28.14" r="3.5"/>
+  <circle fill="#6A8D73" cx="17.36" cy="15.57" r="4.25"/>
+  <path fill="#183B2B" d="M43.54 36.46L57.54 50.46A5 5 0 0 1 50.46 57.54L36.46 43.54A5 5 0 0 1 43.54 36.46Z"/>
+</svg>
