@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QFLOW — Every Queue Deserves a Smarter Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#183B2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D2FAE2',
+        'on-primary-container': '#002113',
+        'secondary': '#6A8D73',
+        'on-secondary': '#181C19',
+        'secondary-container': '#E3ECE5',
+        'on-secondary-container': '#163722',
+        'surface': '#FAF8F5',
+        'on-surface': '#181C19',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFEA',
+        'surface-container': '#ECE7E0',
+        'surface-container-high': '#E4DED6',
+        'on-surface-variant': '#444844',
+        'outline': '#747874',
+        'outline-variant': '#DDD7CE',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-display': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'mono-display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Marketing Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-mono-md font-bold" aria-hidden="true">Q</span>
+          <span class="font-headline text-headline-sm text-on-surface tracking-tight">QFLOW</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+          <a href="#how-it-works" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">How it works</a>
+          <a href="#use-cases" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Use cases</a>
+          <a href="#capabilities" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Capabilities</a>
+          <a href="#analytics-preview" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">FlowSense</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#preview" class="hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Explore Platform</span>
+          </a>
+          <a href="#start" class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Start Managing Queues</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Less Waiting. Smarter Flow.</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Every Queue Deserves a Smarter Flow.
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Built for clinics, hospitals, temples, and public service centres. Replace crowded waiting rooms with calm digital tokens, accurate wait predictions, and offline-resilient counter operations.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <a href="#start" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Start Managing Queues</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#preview" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Platform</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline-variant">
+              <div>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">QR + Desk</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Dual entry modes</p>
+              </div>
+              <div>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">Offline-First</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Local sync ready</p>
+              </div>
+              <div>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">FlowSense</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Live wait engine</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Dashboard Preview -->
+          <div id="preview" class="lg:col-span-6">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 sm:p-6">
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-outline-variant">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-on-surface">City Care Clinic · Counter 01</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant">DEMO PREVIEW</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4">
+                <div class="bg-primary text-on-primary rounded-lg p-5 flex flex-col justify-between gap-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md text-primary-container">Currently Serving</span>
+                    <span class="material-symbols-outlined text-[18px] text-primary-container" aria-hidden="true">campaign</span>
+                  </div>
+                  <p class="font-mono text-mono-display-mobile sm:text-mono-lg tabular-nums">A014</p>
+                  <p class="font-body text-body-sm text-primary-container">General Consultation · 4m elapsed</p>
+                </div>
+
+                <div class="bg-surface-container-low rounded-lg p-5 border border-outline-variant flex flex-col justify-between gap-3">
+                  <span class="font-label text-label-md text-on-surface-variant">Estimated Wait</span>
+                  <p class="font-mono text-mono-lg text-on-surface tabular-nums">12 min</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">8 visitors waiting · 1 priority</p>
+                </div>
+              </div>
+
+              <div class="border border-outline-variant rounded-lg overflow-hidden">
+                <div class="bg-surface-container-low px-4 py-2.5 border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface-variant">Upcoming Queue</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant">Next 3</span>
+                </div>
+                <div class="divide-y divide-outline-variant">
+                  <div class="px-4 py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums">P003</span>
+                      <span class="font-body text-body-md text-on-surface">Lakshmi Devi</span>
+                    </div>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Priority</span>
+                  </div>
+                  <div class="px-4 py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums">A015</span>
+                      <span class="font-body text-body-md text-on-surface">Arjun Mehta</span>
+                    </div>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">~8 min</span>
+                  </div>
+                  <div class="px-4 py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums">A016</span>
+                      <span class="font-body text-body-md text-on-surface">Priya Nair</span>
+                    </div>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">~16 min</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How QFLOW Works -->
+      <section id="how-it-works" class="bg-surface-container-low border-y border-outline-variant py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-10">
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface mb-3">How QFLOW works</h2>
+            <p class="font-body text-body-lg text-on-surface-variant">A calm three-step flow designed for low-literacy visitors and high-throughput desks.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_scanner</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">1. Scan or check in</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Visitors scan a counter QR code on their phone or receive a printed/verbal token at the reception desk—no app download required.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">2. Track live wait estimates</h3>
+              <p class="font-body text-body-md text-on-surface-variant">FlowSense calculates live wait times from actual counter service speed, updating both mobile tracking and public lobby displays.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-3">
+              <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">3. Call next with one click</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Staff call, skip, recall, or prioritize tokens from a single keyboard-friendly workspace that keeps running even if internet drops.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clinic and Temple Use Cases -->
+      <section id="use-cases" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div class="max-w-2xl mb-10">
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface mb-3">Built for real-world waiting rooms</h2>
+          <p class="font-body text-body-lg text-on-surface-variant">Tailored workflows for healthcare clinics and high-volume temple darshan counters.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary bg-primary-container px-2.5 py-1 rounded">HEALTHCARE</span>
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">local_hospital</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface">Small Clinics &amp; Outpatient Hospitals</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Separate general consultations, lab diagnostics, and pharmacy pickups while giving elderly patients and emergencies structured priority.</p>
+            </div>
+            <ul class="space-y-2.5 border-t border-outline-variant pt-4 font-body text-body-md text-on-surface">
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>Emergency priority override with audit log</li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>Accessibility &amp; wheelchair desk routing</li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>Privacy-first optional mobile numbers</li>
+            </ul>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-on-secondary-container bg-secondary-container px-2.5 py-1 rounded">PUBLIC &amp; SPIRITUAL</span>
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">temple_hindu</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface">Temples, Darshan Counters &amp; Civic Centres</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Manage thousands of daily visitors across multiple gates, special seva slots, and senior citizen lines without congested corridors.</p>
+            </div>
+            <ul class="space-y-2.5 border-t border-outline-variant pt-4 font-body text-body-md text-on-surface">
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>High-contrast TV hall displays readable from 15m</li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>Fairness guardrails prevent priority starvation</li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>Offline-first local sync for weak connectivity</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Core Capabilities & FlowSense Analytics Preview -->
+      <section id="capabilities" class="bg-surface-container-low border-t border-outline-variant py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-6">
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface">Engineered for fairness and uptime</h2>
+              <div class="space-y-5">
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
+                  <h3 class="font-headline text-headline-sm text-on-surface mb-1">Intelligent Priority Management</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Configure maximum priority streaks so standard visitors never wait indefinitely behind consecutive priority calls.</p>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
+                  <h3 class="font-headline text-headline-sm text-on-surface mb-1">Wait-Time Prediction (FlowSense)</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Rolling service-duration averages adapt in real time when a counter pauses or speeds up.</p>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
+                  <h3 class="font-headline text-headline-sm text-on-surface mb-1">Offline-First Resilience</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Queue state persists locally on staff devices and syncs automatically when connectivity returns.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="analytics-preview" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div>
+                  <span class="font-mono text-mono-sm text-primary">FLOWSENSE ANALYTICS PREVIEW</span>
+                  <h3 class="font-headline text-headline-md text-on-surface mt-1">Daily Throughput &amp; Queue Pressure</h3>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Balanced Flow</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <p class="font-body text-body-sm text-on-surface-variant">Predicted Wait</p>
+                  <p class="font-mono text-mono-lg text-on-surface tabular-nums mt-1">11 min</p>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <p class="font-body text-body-sm text-on-surface-variant">Avg Service Time</p>
+                  <p class="font-mono text-mono-lg text-on-surface tabular-nums mt-1">4m 20s</p>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <p class="font-body text-body-sm text-on-surface-variant">Fairness Index</p>
+                  <p class="font-mono text-mono-lg text-primary tabular-nums mt-1">96%</p>
+                </div>
+              </div>
+
+              <!-- Clean SVG Bar Chart Preview -->
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-label text-label-md text-on-surface">Hourly Visitor Volume (Sample Day)</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant">08:00 – 17:00</span>
+                </div>
+                <div class="grid grid-cols-9 gap-2 items-end h-36 pt-4 border-b border-outline-variant pb-2">
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full bg-secondary rounded-t h-[32%]"></div>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">8a</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full bg-secondary rounded-t h-[54%]"></div>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">9a</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full bg-primary rounded-t h-[88%]"></div>
+                    <span class="font-mono text-mono-sm text-on-surface">10a</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full bg-primary rounded-t h-[94%]"></div>
+                    <span class="font-mono text-mono-sm text-on-surface">11a</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full bg-secondary rounded-t h-[65%]"></div>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">12p</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full bg-secondary rounded-t h-[45%]"></div>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">1p</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full bg-secondary rounded-t h-[58%]"></div>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">2p</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full bg-secondary rounded-t h-[72%]"></div>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">3p</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full bg-secondary rounded-t h-[48%]"></div>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">4p</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="start" class="bg-surface border-t border-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm font-bold" aria-hidden="true">Q</span>
+            <span class="font-headline text-headline-sm text-on-surface">QFLOW</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">Less Waiting. Smarter Flow. Demonstration product interface.</p>
+        </div>
+
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-6">
+          <a href="#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">How it works</a>
+          <a href="#use-cases" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Clinics &amp; Temples</a>
+          <a href="#capabilities" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Offline Sync</a>
+          <a href="#analytics-preview" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">FlowSense</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

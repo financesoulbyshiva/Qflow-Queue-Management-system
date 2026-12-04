@@ -1,0 +1,717 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queue Details — General Consultation · QFLOW</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#183B2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D2FAE2',
+        'on-primary-container': '#002113',
+        'secondary': '#6A8D73',
+        'on-secondary': '#181C19',
+        'secondary-container': '#E3ECE5',
+        'on-secondary-container': '#163722',
+        'surface': '#FAF8F5',
+        'on-surface': '#181C19',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFEA',
+        'surface-container': '#ECE7E0',
+        'surface-container-high': '#E4DED6',
+        'on-surface-variant': '#444844',
+        'outline': '#747874',
+        'outline-variant': '#DDD7CE',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-display': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'mono-display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent App Shell Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 border-b border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-mono-md font-bold" aria-hidden="true">Q</span>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">QFLOW</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">v2.4 Desk</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded text-on-surface-variant hover:bg-surface-container" aria-label="Close navigation">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-3 space-y-1">
+          <p class="px-3 pt-2 pb-1 font-label text-label-md text-on-surface-variant">Workspace</p>
+          <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Operations</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">insights</span>
+            <span>Analytics &amp; FlowSense</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span>Queues &amp; Counters</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Settings &amp; Offline</span>
+          </a>
+
+          <p class="px-3 pt-5 pb-1 font-label text-label-md text-on-surface-variant">Public Views</p>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tv</span>
+            <span>Public Display</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+            <span>Visitor Join (QR)</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">MN</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">Dr. Meera Nair</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">Counter 01 · Staff</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Shared App Top Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-outline-variant px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-container-lowest text-on-surface" aria-label="Open navigation">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+
+          <a href="#" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Operations</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant whitespace-nowrap">DEMO DATA</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span>Online · Synced</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- A. Queue Information Header + Primary Operations -->
+        <section aria-label="Queue information and operations" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-on-surface">Q-CCC-001</span>
+                <span id="queue-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span>Active</span>
+                </span>
+                <span class="font-body text-body-sm text-on-surface-variant">City Care Clinic</span>
+              </div>
+              <h1 class="font-headline text-headline-lg text-on-surface">General Consultation</h1>
+              <p class="font-body text-body-md text-on-surface-variant">Outpatient General Consultation · Counter 01 · Assigned to Dr. Meera Nair</p>
+            </div>
+
+            <!-- Primary Queue Controls -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="openModal(&#39;modal-add-visitor&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                <span>Add Visitor</span>
+              </button>
+              <button type="button" onclick="openModal(&#39;modal-pause&#39;)" id="pause-resume-btn" class="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause_circle</span>
+                <span id="pause-resume-label">Pause Queue</span>
+              </button>
+              <button type="button" onclick="callNextVisitor()" class="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span>Call Next Visitor</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Metadata Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-outline-variant">
+            <div>
+              <p class="font-label text-label-md text-on-surface-variant">Created &amp; Started</p>
+              <p class="font-mono text-mono-sm text-on-surface mt-0.5 tabular-nums">Dec 04, 2026 · 08:30</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-variant">Operating Hours</p>
+              <p class="font-mono text-mono-sm text-on-surface mt-0.5 tabular-nums">08:30 – 17:30</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-variant">Queue Capacity</p>
+              <p class="font-mono text-mono-sm text-on-surface mt-0.5 tabular-nums">24 / 60 tokens</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-variant">Assigned Counter</p>
+              <p class="font-body text-body-md text-on-surface mt-0.5">Counter 01 · Room 104</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. Live Queue Statistics -->
+        <section aria-label="Live queue statistics" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9 gap-3 items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-variant">Generated</span>
+            <p class="font-mono text-mono-md text-on-surface tabular-nums">24</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-variant">Waiting</span>
+            <p class="font-mono text-mono-md text-on-surface tabular-nums">6</p>
+          </article>
+          <article class="bg-primary text-on-primary rounded-lg p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-primary-container">Serving</span>
+            <p id="stat-serving-token" class="font-mono text-mono-md text-on-primary tabular-nums">A001</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-variant">Completed</span>
+            <p class="font-mono text-mono-md text-on-surface tabular-nums">16</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-variant">Skipped</span>
+            <p class="font-mono text-mono-md text-on-surface tabular-nums">1</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-variant">Cancelled</span>
+            <p class="font-mono text-mono-md text-on-surface tabular-nums">1</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-variant">Avg Wait</span>
+            <p class="font-mono text-mono-md text-on-surface tabular-nums">11.4m</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-variant">Avg Service</span>
+            <p class="font-mono text-mono-md text-on-surface tabular-nums">4m 15s</p>
+          </article>
+          <article class="col-span-2 sm:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-variant">Est. Finish</span>
+            <p class="font-mono text-mono-md text-primary tabular-nums">12:45</p>
+          </article>
+        </section>
+
+        <!-- Main Split: C & D (Queue Table & Controls) + E & F (FlowSense & Timeline) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left / Center: Detailed Queue Table & Operations -->
+          <div class="xl:col-span-8 flex flex-col gap-6">
+            <section aria-label="Detailed queue tokens" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+              <!-- Filters & Search -->
+              <div class="p-4 sm:p-5 border-b border-outline-variant flex flex-col gap-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Queue Tokens (Sample Operational Data)</h2>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="completeActive()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-success text-on-success font-label text-label-md hover:opacity-90 whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                      <span>Complete Active</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Filter Chips -->
+                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter queue tokens">
+                  <button type="button" onclick="filterTokens(&#39;all&#39;, this)" class="filter-tab px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">All (8)</button>
+                  <button type="button" onclick="filterTokens(&#39;Waiting&#39;, this)" class="filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface">Waiting</button>
+                  <button type="button" onclick="filterTokens(&#39;Called&#39;, this)" class="filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface">Called</button>
+                  <button type="button" onclick="filterTokens(&#39;Serving&#39;, this)" class="filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface">Serving</button>
+                  <button type="button" onclick="filterTokens(&#39;Completed&#39;, this)" class="filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface">Completed</button>
+                  <button type="button" onclick="filterTokens(&#39;Skipped&#39;, this)" class="filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface">Skipped</button>
+                  <button type="button" onclick="filterTokens(&#39;Priority&#39;, this)" class="filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface">Priority</button>
+                </div>
+              </div>
+
+              <!-- Desktop Table -->
+              <div class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-container-low border-b border-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Token</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Visitor</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Priority</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Arrival</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Pos / Wait</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Status</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr class="token-item hover:bg-surface" data-status="Serving" data-priority="Standard">
+                      <td class="px-4 py-3 font-mono text-mono-md text-primary tabular-nums">A001</td>
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface">Ramesh Kulkarni <span class="block font-body text-body-sm text-on-surface-variant">Counter 01</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Standard</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">09:42</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface tabular-nums">Now · 0m</td>
+                      <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Serving</span></td>
+                      <td class="px-4 py-3 text-right whitespace-nowrap">
+                        <button type="button" onclick="openModal(&#39;modal-transfer&#39;,&#39;A001&#39;)" class="font-label text-label-md text-primary hover:underline mr-2">Transfer</button>
+                        <button type="button" onclick="openModal(&#39;modal-cancel&#39;,&#39;A001&#39;)" class="font-label text-label-md text-error hover:underline">Cancel</button>
+                      </td>
+                    </tr>
+                    <tr class="token-item hover:bg-surface" data-status="Called" data-priority="Priority">
+                      <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">P003</td>
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface">Lakshmi Devi <span class="block font-body text-body-sm text-on-surface-variant">Counter 01</span></td>
+                      <td class="px-4 py-3"><span class="inline-flex px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-md">Senior</span></td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">09:45</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface tabular-nums">#1 · 2m</td>
+                      <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Called</span></td>
+                      <td class="px-4 py-3 text-right whitespace-nowrap">
+                        <button type="button" onclick="recallRow(&#39;P003&#39;)" class="font-label text-label-md text-primary hover:underline mr-2">Recall</button>
+                        <button type="button" onclick="openModal(&#39;modal-priority&#39;,&#39;P003&#39;)" class="font-label text-label-md text-on-surface-variant hover:underline">Priority</button>
+                      </td>
+                    </tr>
+                    <tr class="token-item hover:bg-surface" data-status="Waiting" data-priority="Standard">
+                      <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">A002</td>
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface">Arjun Mehta <span class="block font-body text-body-sm text-on-surface-variant">Counter 01</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Standard</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">09:46</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface tabular-nums">#2 · 8m</td>
+                      <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md">Waiting</span></td>
+                      <td class="px-4 py-3 text-right whitespace-nowrap">
+                        <button type="button" onclick="openModal(&#39;modal-priority&#39;,&#39;A002&#39;)" class="font-label text-label-md text-primary hover:underline mr-2">Priority</button>
+                        <button type="button" onclick="openModal(&#39;modal-transfer&#39;,&#39;A002&#39;)" class="font-label text-label-md text-on-surface-variant hover:underline">Transfer</button>
+                      </td>
+                    </tr>
+                    <tr class="token-item hover:bg-surface" data-status="Waiting" data-priority="Standard">
+                      <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">A003</td>
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface">Visitor #V-104 <span class="block font-body text-body-sm text-on-surface-variant">Counter 01</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Standard</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">09:49</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface tabular-nums">#3 · 12m</td>
+                      <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md">Waiting</span></td>
+                      <td class="px-4 py-3 text-right whitespace-nowrap">
+                        <button type="button" onclick="skipRow(&#39;A003&#39;)" class="font-label text-label-md text-on-surface-variant hover:underline mr-2">Skip</button>
+                        <button type="button" onclick="openModal(&#39;modal-cancel&#39;,&#39;A003&#39;)" class="font-label text-label-md text-error hover:underline">Cancel</button>
+                      </td>
+                    </tr>
+                    <tr class="token-item hover:bg-surface" data-status="Skipped" data-priority="Standard">
+                      <td class="px-4 py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">A000</td>
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface">Suresh Iyer <span class="block font-body text-body-sm text-on-surface-variant">Counter 01</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Standard</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">09:30</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">Hold · —</td>
+                      <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Skipped</span></td>
+                      <td class="px-4 py-3 text-right whitespace-nowrap">
+                        <button type="button" onclick="recallRow(&#39;A000&#39;)" class="font-label text-label-md text-primary hover:underline">Recall</button>
+                      </td>
+                    </tr>
+                    <tr class="token-item hover:bg-surface" data-status="Completed" data-priority="Standard">
+                      <td class="px-4 py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">A000b</td>
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface">Anita Verma <span class="block font-body text-body-sm text-on-surface-variant">Counter 01</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Standard</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">09:22</td>
+                      <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">— · 4m</td>
+                      <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Completed</span></td>
+                      <td class="px-4 py-3 text-right font-mono text-mono-sm text-on-surface-variant">Done</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Mobile Token Cards -->
+              <div class="md:hidden divide-y divide-outline-variant">
+                <div class="token-item p-4 flex flex-col gap-3" data-status="Serving" data-priority="Standard">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-md text-primary tabular-nums">A001 · Ramesh Kulkarni</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Serving</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Standard · Arrived 09:42 · Counter 01</p>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="openModal(&#39;modal-transfer&#39;,&#39;A001&#39;)" class="min-h-10 px-3 rounded border border-outline-variant font-label text-label-md text-on-surface">Transfer</button>
+                    <button type="button" onclick="openModal(&#39;modal-cancel&#39;,&#39;A001&#39;)" class="min-h-10 px-3 rounded border border-outline-variant font-label text-label-md text-error">Cancel</button>
+                  </div>
+                </div>
+                <div class="token-item p-4 flex flex-col gap-3" data-status="Called" data-priority="Priority">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-md text-on-surface tabular-nums">P003 · Lakshmi Devi</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Priority</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Pos #1 · ~2 min · Arrived 09:45</p>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="recallRow(&#39;P003&#39;)" class="min-h-10 px-3 rounded border border-outline-variant font-label text-label-md text-primary">Recall</button>
+                    <button type="button" onclick="openModal(&#39;modal-priority&#39;,&#39;P003&#39;)" class="min-h-10 px-3 rounded border border-outline-variant font-label text-label-md text-on-surface">Priority</button>
+                  </div>
+                </div>
+                <div class="token-item p-4 flex flex-col gap-3" data-status="Waiting" data-priority="Standard">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-md text-on-surface tabular-nums">A002 · Arjun Mehta</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md">Waiting</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Pos #2 · ~8 min · Arrived 09:46</p>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="openModal(&#39;modal-priority&#39;,&#39;A002&#39;)" class="min-h-10 px-3 rounded border border-outline-variant font-label text-label-md text-primary">Priority</button>
+                    <button type="button" onclick="openModal(&#39;modal-transfer&#39;,&#39;A002&#39;)" class="min-h-10 px-3 rounded border border-outline-variant font-label text-label-md text-on-surface">Transfer</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: E. FlowSense + F. Activity Timeline -->
+          <div class="xl:col-span-4 flex flex-col gap-6">
+            <!-- E. CrowdSense & FlowSense Intelligence -->
+            <section aria-label="CrowdSense Queue Pressure" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-sm text-on-surface">CrowdSense</h2>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap">
+                  <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span>Amber · Elevated</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Simulated: 6 waiting · 4m 15s avg · 1 active counter</p>
+              <div class="bg-surface-container-low rounded p-3 space-y-1.5 font-body text-body-sm">
+                <p class="text-on-surface"><strong>Reason:</strong> Arrival pace exceeds 1-counter throughput.</p>
+                <p class="text-on-surface-variant"><strong>Action:</strong> Route overflow to Counter 02 or open backup desk.</p>
+              </div>
+            </section>
+
+            <!-- FairFlow Priority Fairness Engine -->
+            <section aria-label="FairFlow Fairness Engine" class="bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">balance</span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">FairFlow Fairness</h2>
+                </div>
+                <span class="inline-flex px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">96% Healthy</span>
+              </div>
+
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3.5 space-y-2.5">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface-variant">Priority vs Regular</span>
+                  <span class="font-mono text-on-surface tabular-nums">17% / 83%</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-surface-container overflow-hidden flex">
+                  <div class="bg-warning h-full w-[17%]"></div>
+                  <div class="bg-primary h-full w-[83%]"></div>
+                </div>
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface-variant">Max Priority Streak</span>
+                  <span class="font-mono text-on-surface tabular-nums">1 / 2 cap</span>
+                </div>
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface-variant">Wait-Time Aging (&gt;25m)</span>
+                  <span class="font-mono text-on-success-container tabular-nums">0 breached</span>
+                </div>
+              </div>
+
+              <button type="button" onclick="openModal(&#39;modal-priority-audit&#39;)" class="w-full min-h-10 px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest font-label text-label-md text-primary hover:bg-surface-container">
+                Inspect Scheduling Decisions
+              </button>
+            </section>
+
+            <!-- F. Queue Activity Timeline -->
+            <section aria-label="Queue activity timeline" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-sm text-on-surface">Queue Activity Timeline</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">Live Log</span>
+              </div>
+              <ol class="space-y-3 border-l-2 border-outline-variant pl-4">
+                <li class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface"><strong class="font-mono">P003</strong> priority updated (Senior)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Authorized by Dr. Meera Nair</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">09:48</span>
+                </li>
+                <li class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface"><strong class="font-mono">A001</strong> service started at Counter 01</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">09:44</span>
+                </li>
+                <li class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface"><strong class="font-mono">A001</strong> token called</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">09:43</span>
+                </li>
+                <li class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface"><strong class="font-mono">A002</strong> visitor checked in via QR</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">09:46</span>
+                </li>
+                <li class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface"><strong class="font-mono">A000</strong> skipped (no-show hold)</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">09:38</span>
+                </li>
+                <li class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface"><strong class="font-mono">A000b</strong> service completed</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">09:31</span>
+                </li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation & Operation Modals -->
+  <div id="modal-pause" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-6 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-sm text-on-surface">Pause Queue Q-CCC-001?</h2>
+      <p class="font-body text-body-md text-on-surface-variant">New visitors will be notified that General Consultation is temporarily paused. Existing tokens remain in line.</p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" onclick="closeModal(&#39;modal-pause&#39;)" class="min-h-10 px-4 py-2 rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" onclick="togglePauseQueue()" class="min-h-10 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Confirm Pause</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-priority" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-6 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-sm text-on-surface">Authorize Priority Change (<span class="modal-token font-mono">A002</span>)</h2>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Priority Category</span>
+        <select class="min-h-10 rounded border border-outline-variant bg-surface font-body text-body-md">
+          <option>Senior Citizen (65+)</option>
+          <option>Mobility / Wheelchair</option>
+          <option>Urgent Medical Triage</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Supervisor Authorization Code</span>
+        <input type="password" placeholder="Enter 4-digit PIN" class="min-h-10 px-3 rounded border border-outline-variant bg-surface font-mono text-mono-md">
+      </label>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" onclick="closeModal(&#39;modal-priority&#39;)" class="min-h-10 px-4 py-2 rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" onclick="closeModal(&#39;modal-priority&#39;)" class="min-h-10 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Authorize &amp; Update</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-transfer" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-6 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-sm text-on-surface">Transfer Token <span class="modal-token font-mono">A001</span></h2>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Destination Counter</span>
+        <select class="min-h-10 rounded border border-outline-variant bg-surface font-body text-body-md">
+          <option>Counter 02 — Priority Desk</option>
+          <option>Counter 03 — Diagnostics &amp; Lab</option>
+        </select>
+      </label>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" onclick="closeModal(&#39;modal-transfer&#39;)" class="min-h-10 px-4 py-2 rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" onclick="closeModal(&#39;modal-transfer&#39;)" class="min-h-10 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Transfer Visitor</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-cancel" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-6 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-sm text-on-surface">Cancel Token <span class="modal-token font-mono">A003</span>?</h2>
+      <p class="font-body text-body-md text-on-surface-variant">This permanently removes the token from the active queue and logs the cancellation.</p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" onclick="closeModal(&#39;modal-cancel&#39;)" class="min-h-10 px-4 py-2 rounded border border-outline-variant font-label text-label-md">Keep Token</button>
+        <button type="button" onclick="closeModal(&#39;modal-cancel&#39;)" class="min-h-10 px-4 py-2 rounded bg-error text-on-error font-label text-label-md">Confirm Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-add-visitor" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-6 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-sm text-on-surface">Add Visitor Manually</h2>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Visitor Name (optional)</span>
+        <input type="text" placeholder="e.g., Mohan Rao" class="min-h-10 px-3 rounded border border-outline-variant bg-surface font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Priority</span>
+        <select class="min-h-10 rounded border border-outline-variant bg-surface font-body text-body-md">
+          <option>Standard</option>
+          <option>Priority (Senior / Mobility)</option>
+        </select>
+      </label>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" onclick="closeModal(&#39;modal-add-visitor&#39;)" class="min-h-10 px-4 py-2 rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" onclick="closeModal(&#39;modal-add-visitor&#39;)" class="min-h-10 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Issue Token A005</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FairFlow Priority Scheduling Decisions Modal -->
+  <div id="modal-priority-audit" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-lg w-full p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-sm text-on-surface">FairFlow Scheduling Decisions (Sample)</h2>
+        <button type="button" onclick="closeModal(&#39;modal-priority-audit&#39;)" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-low" aria-label="Close">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="divide-y divide-outline-variant font-body text-body-sm">
+        <div class="py-2.5 flex justify-between gap-3">
+          <span><strong class="font-mono">P003</strong> prioritized (Senior Citizen) · Streak 1/2</span>
+          <span class="font-mono text-on-surface-variant shrink-0">09:48</span>
+        </div>
+        <div class="py-2.5 flex justify-between gap-3">
+          <span><strong class="font-mono">A002</strong> protected standard turn after P003</span>
+          <span class="font-mono text-on-surface-variant shrink-0">09:48</span>
+        </div>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeModal(&#39;modal-priority-audit&#39;)" class="min-h-10 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const aside = document.getElementById('app-sidebar');
+      aside.classList.toggle('hidden');
+      aside.classList.toggle('fixed');
+      aside.classList.toggle('inset-y-0');
+      aside.classList.toggle('left-0');
+      aside.classList.toggle('z-40');
+      aside.classList.toggle('flex');
+      aside.classList.toggle('flex-col');
+      aside.classList.toggle('w-64');
+    }
+
+    function filterTokens(filter, btn) {
+      document.querySelectorAll('.filter-tab').forEach(b => {
+        b.className = 'filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface';
+      });
+      btn.className = 'filter-tab px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md';
+      document.querySelectorAll('.token-item').forEach(item => {
+        const match = filter === 'all' || item.dataset.status === filter || (filter === 'Priority' && item.dataset.priority === 'Priority');
+        item.style.display = match ? '' : 'none';
+      });
+    }
+
+    function openModal(id, token) {
+      if (token) {
+        document.querySelectorAll('#' + id + ' .modal-token').forEach(el => el.textContent = token);
+      }
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    let isPaused = false;
+    function togglePauseQueue() {
+      isPaused = !isPaused;
+      const badge = document.getElementById('queue-status-badge');
+      const label = document.getElementById('pause-resume-label');
+      if (isPaused) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span><span>Paused</span>';
+        label.textContent = 'Resume Queue';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span><span>Active</span>';
+        label.textContent = 'Pause Queue';
+      }
+      closeModal('modal-pause');
+    }
+
+    function callNextVisitor() { document.getElementById('stat-serving-token').textContent = 'P003'; }
+    function completeActive() { document.getElementById('stat-serving-token').textContent = 'A002'; }
+    function recallRow(code) { document.getElementById('stat-serving-token').textContent = code; }
+    function skipRow(code) { /* visual demo hook */ }
+  </script>
+
+
+</body></html>

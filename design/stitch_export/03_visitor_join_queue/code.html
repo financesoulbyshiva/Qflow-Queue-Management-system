@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Queue — City Care Clinic · QFLOW</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#183B2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D2FAE2',
+        'on-primary-container': '#002113',
+        'secondary': '#6A8D73',
+        'on-secondary': '#181C19',
+        'secondary-container': '#E3ECE5',
+        'on-secondary-container': '#163722',
+        'surface': '#FAF8F5',
+        'on-surface': '#181C19',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFEA',
+        'surface-container': '#ECE7E0',
+        'surface-container-high': '#E4DED6',
+        'on-surface-variant': '#444844',
+        'outline': '#747874',
+        'outline-variant': '#DDD7CE',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-display': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'mono-display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col items-center px-4 py-6 sm:py-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-md flex flex-col gap-6">
+      <!-- Organization Header -->
+      <header class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline text-headline-sm" aria-hidden="true">CC</div>
+          <div>
+            <h1 class="font-headline text-headline-sm text-on-surface">City Care Clinic</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">QR Check-in · Main Reception</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">qr_code_scanner</span>
+          <span>QR</span>
+        </span>
+      </header>
+
+      <!-- Main Join Form -->
+      <main class="flex flex-col gap-6">
+        <section aria-label="Select service or counter" class="flex flex-col gap-3">
+          <div class="flex items-baseline justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">1. Choose service</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Required</span>
+          </div>
+
+          <div class="flex flex-col gap-3" role="radiogroup" aria-label="Service counter">
+            <button type="button" onclick="selectService(this, &#39;General Consultation&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="service-option text-left w-full bg-surface-container-lowest border-2 border-primary rounded-lg p-4 flex items-center justify-between gap-3 transition-colors duration-state-change">
+              <div>
+                <p class="font-headline text-headline-sm text-on-surface">General Consultation</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Counter 01 · 6 waiting</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary bg-primary-container px-2.5 py-1 rounded tabular-nums shrink-0">~8 min</span>
+            </button>
+
+            <button type="button" onclick="selectService(this, &#39;Priority Desk&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="service-option text-left w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary transition-colors duration-state-change">
+              <div>
+                <p class="font-headline text-headline-sm text-on-surface">Priority Desk</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Counter 02 · Senior / Mobility</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-warning-container bg-warning-container px-2.5 py-1 rounded tabular-nums shrink-0">~3 min</span>
+            </button>
+
+            <button type="button" onclick="selectService(this, &#39;Diagnostics &amp; Lab&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="service-option text-left w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary transition-colors duration-state-change">
+              <div>
+                <p class="font-headline text-headline-sm text-on-surface">Diagnostics &amp; Lab</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Counter 03 · Blood &amp; X-Ray</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded tabular-nums shrink-0">~18 min</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Visitor Details -->
+        <section aria-label="Visitor details" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-on-surface">2. Your details</h2>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Your name (optional)</span>
+            <input type="text" placeholder="e.g., Arjun Mehta" class="w-full min-h-[48px] px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-lg text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Mobile number (optional)</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">call</span>
+              <input type="tel" inputmode="numeric" placeholder="For turn alert SMS" class="w-full min-h-[48px] pl-10 pr-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-lg text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant">Leave blank to track your token directly on this screen.</span>
+          </label>
+        </section>
+
+        <!-- Accessibility & Priority -->
+        <section aria-label="Accessibility and priority" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm text-on-surface">Accessibility &amp; priority</h2>
+
+          <label class="flex items-start gap-3 cursor-pointer min-h-[44px]">
+            <input type="checkbox" class="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary">
+            <div>
+              <span class="font-label text-label-md text-on-surface block">Request Priority Queue</span>
+              <span class="font-body text-body-sm text-on-surface-variant">For elderly visitors (65+), expectant mothers, or urgent needs.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 cursor-pointer min-h-[44px]">
+            <input type="checkbox" class="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary">
+            <div>
+              <span class="font-label text-label-md text-on-surface block">Wheelchair or mobility assistance</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Alerts desk staff to meet you at the ground-floor entrance.</span>
+            </div>
+          </label>
+        </section>
+
+        <!-- Privacy Notice -->
+        <div class="flex items-start gap-2.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Privacy notice: Your name and number are used solely for today&#39;s queue and are automatically cleared after 24 hours.
+          </p>
+        </div>
+
+        <!-- Primary Join Button -->
+        <button type="button" onclick="showJoined()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-14 px-6 py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change flex items-center justify-center gap-2">
+          <span data-design-text-token="label-lg">Join Queue</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <div id="joined-toast" class="hidden p-4 rounded-lg bg-success-container text-on-success-container border border-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-md">Token <strong class="font-mono">A005</strong> issued for <span id="selected-service-name">General Consultation</span>.</span>
+        </div>
+      </main>
+
+      <footer class="text-center pt-2">
+        <p class="font-mono text-mono-sm text-on-surface-variant">Powered by QFLOW · Less Waiting. Smarter Flow.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    let chosenService = 'General Consultation';
+    function selectService(el, name) {
+      chosenService = name;
+      document.querySelectorAll('.service-option').forEach(btn => {
+        btn.classList.remove('border-2', 'border-primary');
+        btn.classList.add('border', 'border-outline-variant');
+      });
+      el.classList.remove('border', 'border-outline-variant');
+      el.classList.add('border-2', 'border-primary');
+    }
+    function showJoined() {
+      document.getElementById('selected-service-name').textContent = chosenService;
+      document.getElementById('joined-toast').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

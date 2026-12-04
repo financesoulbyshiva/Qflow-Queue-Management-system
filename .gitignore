@@ -1,0 +1,46 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# Next.js & build outputs
+/.next/
+/out/
+/build/
+/dist/
+/coverage/
+/.vitest/
+
+# Local env files & private credentials (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+credentials*.json
+
+# Logs & temporary files
+*.log
+/logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.tmp/
+/tmp/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Supabase CLI local temp
+/supabase/.temp/
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

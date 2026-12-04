@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — QFLOW Smart Queue Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#183B2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D2FAE2',
+        'on-primary-container': '#002113',
+        'secondary': '#6A8D73',
+        'on-secondary': '#181C19',
+        'secondary-container': '#E3ECE5',
+        'on-secondary-container': '#163722',
+        'surface': '#FAF8F5',
+        'on-surface': '#181C19',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFEA',
+        'surface-container': '#ECE7E0',
+        'surface-container-high': '#E4DED6',
+        'on-surface-variant': '#444844',
+        'outline': '#747874',
+        'outline-variant': '#DDD7CE',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-display': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'mono-display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-4 py-8 sm:py-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Brand Header -->
+    <header class="w-full max-w-md mx-auto flex flex-col items-center text-center gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-mono-md font-bold" aria-hidden="true">Q</span>
+        <span class="font-headline text-headline-md text-on-surface tracking-tight">QFLOW</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant">Less Waiting. Smarter Flow.</p>
+    </header>
+
+    <!-- Main Unified Auth Card -->
+    <main class="w-full max-w-md mx-auto my-6">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+        <!-- Internal State Switcher Tabs -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant" role="tablist" aria-label="Authentication mode">
+          <button type="button" role="tab" aria-selected="true" onclick="switchAuth(&#39;login&#39;)" id="tab-login" class="auth-tab min-h-10 px-2 py-1.5 rounded bg-surface-container-lowest text-on-surface font-label text-label-md border border-outline-variant">Login</button>
+          <button type="button" role="tab" aria-selected="false" onclick="switchAuth(&#39;signup&#39;)" id="tab-signup" class="auth-tab min-h-10 px-2 py-1.5 rounded text-on-surface-variant font-label text-label-md hover:text-on-surface">Sign Up</button>
+          <button type="button" role="tab" aria-selected="false" onclick="switchAuth(&#39;forgot&#39;)" id="tab-forgot" class="auth-tab min-h-10 px-2 py-1.5 rounded text-on-surface-variant font-label text-label-md hover:text-on-surface">Reset</button>
+        </div>
+
+        <!-- Global Error / Validation Banner -->
+        <div id="auth-error" class="hidden rounded-lg bg-error-container text-on-error-container border border-outline-variant px-4 py-3 flex items-start gap-2.5" role="alert">
+          <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <p id="auth-error-text" class="font-body text-body-sm">Please enter a valid email address and password.</p>
+        </div>
+
+        <!-- Global Success Banner -->
+        <div id="auth-success" class="hidden rounded-lg bg-success-container text-on-success-container border border-outline-variant px-4 py-3 flex items-start gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <p id="auth-success-text" class="font-body text-body-sm">Reset link sent. Check your inbox to set a new password.</p>
+        </div>
+
+        <!-- STATE 1: LOGIN (Default) -->
+        <form id="panel-login" onsubmit="handleLogin(event)" class="flex flex-col gap-5" novalidate>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Welcome back</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Sign in to manage your clinic or counter queues.</p>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Email address</span>
+            <input id="login-email" type="email" autocomplete="email" placeholder="meera@citycareclinic.org" class="w-full min-h-11 px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full min-h-11 pl-3.5 pr-11 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" onclick="togglePassword(&#39;login-password&#39;,&#39;login-eye&#39;)" class="absolute right-2 p-1.5 rounded text-on-surface-variant hover:text-on-surface" aria-label="Show or hide password">
+                <span id="login-eye" class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between gap-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Remember me</span>
+            </label>
+            <button type="button" onclick="switchAuth(&#39;forgot&#39;)" class="font-label text-label-md text-primary hover:underline">Forgot password?</button>
+          </div>
+
+          <button id="login-submit" type="submit" class="w-full min-h-12 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change flex items-center justify-center gap-2">
+            <span id="login-btn-text">Login</span>
+          </button>
+
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-outline-variant"></div>
+            <span class="px-3 font-body text-body-sm text-on-surface-variant">or</span>
+            <div class="flex-grow border-t border-outline-variant"></div>
+          </div>
+
+          <button type="button" class="w-full min-h-11 px-4 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change flex items-center justify-center gap-2.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <p class="text-center font-body text-body-sm text-on-surface-variant">
+            New to QFLOW? <button type="button" onclick="switchAuth(&#39;signup&#39;)" class="font-label text-label-md text-primary hover:underline">Create an account.</button>
+          </p>
+        </form>
+
+        <!-- STATE 2: SIGN UP -->
+        <form id="panel-signup" onsubmit="handleSignup(event)" class="hidden flex flex-col gap-4" novalidate>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Create an account</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Set up QFLOW for your clinic, temple, or service desk.</p>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Full name</span>
+            <input id="signup-name" type="text" autocomplete="name" placeholder="Dr. Meera Nair" class="w-full min-h-11 px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Email address</span>
+            <input id="signup-email" type="email" autocomplete="email" placeholder="meera@citycareclinic.org" class="w-full min-h-11 px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Password</span>
+              <input id="signup-pass" type="password" autocomplete="new-password" placeholder="8+ characters" class="w-full min-h-11 px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Confirm password</span>
+              <input id="signup-confirm" type="password" autocomplete="new-password" placeholder="Repeat password" class="w-full min-h-11 px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Organization name (optional)</span>
+            <input type="text" placeholder="e.g., City Care Clinic" class="w-full min-h-11 px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex items-start gap-2.5 cursor-pointer pt-1">
+            <input id="signup-terms" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface-variant">I accept the QFLOW Terms of Service and Privacy Policy.</span>
+          </label>
+
+          <button type="submit" class="w-full min-h-12 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            Create Account
+          </button>
+
+          <p class="text-center font-body text-body-sm text-on-surface-variant">
+            Already have an account? <button type="button" onclick="switchAuth(&#39;login&#39;)" class="font-label text-label-md text-primary hover:underline">Back to Login</button>
+          </p>
+        </form>
+
+        <!-- STATE 3: FORGOT PASSWORD -->
+        <form id="panel-forgot" onsubmit="handleForgot(event)" class="hidden flex flex-col gap-5" novalidate>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Reset your password</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Enter your registered email address and we will send you a password reset link.</p>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Registered email</span>
+            <input id="forgot-email" type="email" autocomplete="email" placeholder="meera@citycareclinic.org" class="w-full min-h-11 px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <button type="submit" class="w-full min-h-12 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            Send Reset Link
+          </button>
+
+          <p class="text-center font-body text-body-sm text-on-surface-variant">
+            Remembered your password? <button type="button" onclick="switchAuth(&#39;login&#39;)" class="font-label text-label-md text-primary hover:underline">Back to Login</button>
+          </p>
+        </form>
+
+        <!-- Interaction State Preview Strip -->
+        <div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-mono-sm text-on-surface-variant">Preview states:</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="previewFeedback(&#39;clear&#39;)" class="px-2.5 py-1 rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface">Default</button>
+            <button type="button" onclick="previewFeedback(&#39;error&#39;)" class="px-2.5 py-1 rounded border border-outline-variant bg-surface font-label text-label-md text-error">Error</button>
+            <button type="button" onclick="previewFeedback(&#39;loading&#39;)" class="px-2.5 py-1 rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface">Loading</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="w-full max-w-md mx-auto text-center">
+      <p class="font-mono text-mono-sm text-on-surface-variant">QFLOW Platform · Offline-Resilient Staff Access</p>
+    </footer>
+  </div>
+
+  <script>
+    function switchAuth(mode) {
+      previewFeedback('clear');
+      ['login', 'signup', 'forgot'].forEach(m => {
+        const panel = document.getElementById('panel-' + m);
+        const tab = document.getElementById('tab-' + m);
+        if (m === mode) {
+          panel.classList.remove('hidden');
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'auth-tab min-h-10 px-2 py-1.5 rounded bg-surface-container-lowest text-on-surface font-label text-label-md border border-outline-variant';
+        } else {
+          panel.classList.add('hidden');
+          tab.setAttribute('aria-selected', 'false');
+          tab.className = 'auth-tab min-h-10 px-2 py-1.5 rounded text-on-surface-variant font-label text-label-md hover:text-on-surface';
+        }
+      });
+    }
+
+    function togglePassword(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        inp.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function previewFeedback(state) {
+      const err = document.getElementById('auth-error');
+      const ok = document.getElementById('auth-success');
+      const btnText = document.getElementById('login-btn-text');
+      const btn = document.getElementById('login-submit');
+      err.classList.add('hidden');
+      ok.classList.add('hidden');
+      btnText.textContent = 'Login';
+      btn.disabled = false;
+      btn.classList.remove('opacity-75');
+
+      if (state === 'error') {
+        err.classList.remove('hidden');
+      } else if (state === 'loading') {
+        btnText.textContent = 'Signing in...';
+        btn.disabled = true;
+        btn.classList.add('opacity-75');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value.trim();
+      if (!email || !pass) {
+        document.getElementById('auth-error-text').textContent = 'Please enter both your email address and password.';
+        document.getElementById('auth-error').classList.remove('hidden');
+        return;
+      }
+      previewFeedback('loading');
+      setTimeout(() => {
+        previewFeedback('clear');
+        document.getElementById('auth-success-text').textContent = 'Signed in as ' + email + '. Redirecting to Operations...';
+        document.getElementById('auth-success').classList.remove('hidden');
+      }, 600);
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const pass = document.getElementById('signup-pass').value;
+      const confirm = document.getElementById('signup-confirm').value;
+      const terms = document.getElementById('signup-terms').checked;
+      if (!name || !email || pass.length < 8 || pass !== confirm || !terms) {
+        document.getElementById('auth-error-text').textContent = 'Complete all required fields, match passwords (8+ chars), and accept terms.';
+        document.getElementById('auth-error').classList.remove('hidden');
+        return;
+      }
+      previewFeedback('clear');
+      document.getElementById('auth-success-text').textContent = 'Account created for ' + name + '. You can now sign in.';
+      document.getElementById('auth-success').classList.remove('hidden');
+    }
+
+    function handleForgot(e) {
+      e.preventDefault();
+      const email = document.getElementById('forgot-email').value.trim();
+      if (!email) {
+        document.getElementById('auth-error-text').textContent = 'Please enter your registered email address.';
+        document.getElementById('auth-error').classList.remove('hidden');
+        return;
+      }
+      previewFeedback('clear');
+      document.getElementById('auth-success-text').textContent = 'Reset link sent to ' + email + '. Check your inbox.';
+      document.getElementById('auth-success').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

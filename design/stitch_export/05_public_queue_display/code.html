@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Queue Display — City Care Clinic · QFLOW</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#183B2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D2FAE2',
+        'on-primary-container': '#002113',
+        'secondary': '#6A8D73',
+        'on-secondary': '#181C19',
+        'secondary-container': '#E3ECE5',
+        'on-secondary-container': '#163722',
+        'surface': '#FAF8F5',
+        'on-surface': '#181C19',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFEA',
+        'surface-container': '#ECE7E0',
+        'surface-container-high': '#E4DED6',
+        'on-surface-variant': '#444844',
+        'outline': '#747874',
+        'outline-variant': '#DDD7CE',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-display': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'mono-display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- High-Contrast TV Top Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md" aria-hidden="true">CC</div>
+        <div>
+          <h1 class="font-headline text-headline-md sm:text-headline-lg text-on-surface leading-tight">City Care Clinic</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Main Waiting Hall · Live Queue Board</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+          <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+          <span>Live · Local Sync</span>
+        </span>
+        <span class="font-mono text-mono-lg text-on-surface tabular-nums">09:50</span>
+      </div>
+    </header>
+
+    <!-- Main TV Display Grid -->
+    <main class="flex-1 p-4 sm:p-8 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Left: Now Serving (Primary Focal Zone) -->
+      <section aria-label="Now serving" class="lg:col-span-7 flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Now Serving</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant">PROCEED TO COUNTER</span>
+        </div>
+
+        <!-- Primary Active Token -->
+        <article class="bg-primary text-on-primary rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-primary-container">General Consultation</span>
+            <p class="font-mono text-mono-display-mobile sm:text-mono-display tabular-nums leading-none">A001</p>
+          </div>
+          <div class="sm:text-right flex flex-col gap-1 sm:border-l sm:border-primary-container/30 sm:pl-8">
+            <span class="font-label text-label-md text-primary-container">Counter</span>
+            <p class="font-headline text-display-md-mobile sm:text-display-md text-on-primary tabular-nums">01</p>
+            <span class="font-body text-body-md text-primary-container">Dr. Meera Nair</span>
+          </div>
+        </article>
+
+        <!-- Priority Call Card -->
+        <article class="bg-surface-container-lowest border-2 border-warning rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">priority_high</span>
+              <span>Priority Call</span>
+            </div>
+            <p class="font-mono text-mono-display-mobile sm:text-mono-lg text-on-surface tabular-nums">P002</p>
+          </div>
+          <div class="sm:text-right">
+            <span class="font-label text-label-md text-on-surface-variant">Priority Desk</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">Counter 02</p>
+          </div>
+        </article>
+
+        <!-- Third Active Counter -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface-variant">Diagnostics &amp; Lab</span>
+            <p class="font-mono text-mono-display-mobile sm:text-mono-lg text-on-surface tabular-nums">B014</p>
+          </div>
+          <div class="sm:text-right">
+            <span class="font-label text-label-md text-on-surface-variant">Counter</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">Counter 03</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right: Up Next & Recent History -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <section aria-label="Up next" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex-1 flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <h2 class="font-headline text-headline-md text-on-surface">Up Next</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant">PREPARE</span>
+          </div>
+
+          <div class="divide-y divide-outline-variant flex-1 flex flex-col justify-around">
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-mono-lg text-on-surface tabular-nums">P003</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Priority</span>
+              </div>
+              <span class="font-body text-body-md text-on-surface-variant">Counter 02 · ~4 min</span>
+            </div>
+
+            <div class="py-3 flex items-center justify-between gap-3">
+              <span class="font-mono text-mono-lg text-on-surface tabular-nums">A002</span>
+              <span class="font-body text-body-md text-on-surface-variant">Counter 01 · ~8 min</span>
+            </div>
+
+            <div class="py-3 flex items-center justify-between gap-3">
+              <span class="font-mono text-mono-lg text-on-surface tabular-nums">A003</span>
+              <span class="font-body text-body-md text-on-surface-variant">Counter 01 · ~12 min</span>
+            </div>
+
+            <div class="py-3 flex items-center justify-between gap-3">
+              <span class="font-mono text-mono-lg text-on-surface tabular-nums">A004</span>
+              <span class="font-body text-body-md text-on-surface-variant">Counter 01 · ~18 min</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Recent token history" class="bg-surface-container-low border border-outline-variant rounded-xl p-5 flex flex-col gap-3">
+          <h2 class="font-headline text-headline-sm text-on-surface">Recently Completed</h2>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-on-surface-variant tabular-nums">A000 · C01</span>
+            <span class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-on-surface-variant tabular-nums">P001 · C02</span>
+            <span class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-on-surface-variant tabular-nums">B013 · C03</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Announcement Banner -->
+    <footer class="bg-surface-container-low border-t border-outline-variant px-4 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[22px] text-primary shrink-0" aria-hidden="true">campaign</span>
+        <p class="font-body text-body-lg text-on-surface">
+          Please keep your token ready. Senior citizens and expectant mothers may request priority assistance at Desk 02.
+        </p>
+      </div>
+      <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">QFLOW Display · Demo</span>
+    </footer>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; FlowSense — QFLOW</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#183B2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D2FAE2',
+        'on-primary-container': '#002113',
+        'secondary': '#6A8D73',
+        'on-secondary': '#181C19',
+        'secondary-container': '#E3ECE5',
+        'on-secondary-container': '#163722',
+        'surface': '#FAF8F5',
+        'on-surface': '#181C19',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFEA',
+        'surface-container': '#ECE7E0',
+        'surface-container-high': '#E4DED6',
+        'on-surface-variant': '#444844',
+        'outline': '#747874',
+        'outline-variant': '#DDD7CE',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-display': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'mono-display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent App Shell Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 border-b border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-mono-md font-bold" aria-hidden="true">Q</span>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">QFLOW</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">v2.4 Desk</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded text-on-surface-variant hover:bg-surface-container" aria-label="Close navigation">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-3 space-y-1">
+          <p class="px-3 pt-2 pb-1 font-label text-label-md text-on-surface-variant">Workspace</p>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Operations</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">insights</span>
+            <span>Analytics &amp; FlowSense</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span>Queues &amp; Counters</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Settings &amp; Offline</span>
+          </a>
+
+          <p class="px-3 pt-5 pb-1 font-label text-label-md text-on-surface-variant">Public Views</p>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tv</span>
+            <span>Public Display</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+            <span>Visitor Join (QR)</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">MN</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">Dr. Meera Nair</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">Counter 01 · Staff</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-outline-variant px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-container-lowest text-on-surface" aria-label="Open navigation">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <select aria-label="Organization" class="min-h-10 rounded border border-outline-variant bg-surface-container-lowest font-label text-label-md text-on-surface pr-8 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              <option selected>City Care Clinic</option>
+              <option>Sri Ranganatha Temple</option>
+            </select>
+            <select aria-label="Active Counter" class="hidden sm:block min-h-10 rounded border border-outline-variant bg-surface-container-lowest font-body text-body-sm text-on-surface pr-8 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              <option selected>All Counters (01 – 03)</option>
+              <option>Counter 01 — General Consultation</option>
+              <option>Counter 02 — Priority Desk</option>
+            </select>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span>Online · Synced</span>
+        </span>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Analytics &amp; Queue Intelligence</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Demonstration operational metrics and FlowSense predictions for City Care Clinic</p>
+          </div>
+
+          <div class="inline-flex rounded border border-outline-variant bg-surface-container-lowest p-1 self-start">
+            <button type="button" onclick="setRange(&#39;today&#39;, this)" class="range-btn px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Today</button>
+            <button type="button" onclick="setRange(&#39;week&#39;, this)" class="range-btn px-3 py-1.5 rounded text-on-surface-variant font-label text-label-md hover:text-on-surface">7 Days</button>
+          </div>
+        </div>
+
+        <!-- Core 5 Operational Metrics -->
+        <section aria-label="Key analytics metrics" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Visitors Served</span>
+            <p id="stat-served" class="font-mono text-mono-lg text-on-surface tabular-nums">142</p>
+            <span class="font-body text-body-sm text-on-surface-variant">Sample day total</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Avg Wait Time</span>
+            <p id="stat-wait" class="font-mono text-mono-lg text-on-surface tabular-nums">11.4m</p>
+            <span class="font-body text-body-sm text-on-surface-variant">Target &lt; 15m</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Avg Service Duration</span>
+            <p class="font-mono text-mono-lg text-on-surface tabular-nums">4m 20s</p>
+            <span class="font-body text-body-sm text-on-surface-variant">Per consultation</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Queue Throughput</span>
+            <p class="font-mono text-mono-lg text-on-surface tabular-nums">18 / hr</p>
+            <span class="font-body text-body-sm text-on-surface-variant">Combined 3 counters</span>
+          </article>
+          <article class="col-span-2 md:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Queue Efficiency</span>
+            <p class="font-mono text-mono-lg text-primary tabular-nums">92%</p>
+            <span class="font-body text-body-sm text-on-surface-variant">Low idle gap</span>
+          </article>
+        </section>
+
+        <!-- Dedicated FlowSense Intelligence Section -->
+        <section aria-label="FlowSense Queue Intelligence" class="bg-surface-container-low border border-outline-variant rounded-xl p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">neurology</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">FlowSense Intelligence</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Live queue pressure, wait prediction, and fairness monitoring</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">DEMO MODEL</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Predicted Wait</span>
+              <p class="font-mono text-mono-lg text-primary tabular-nums">12 min</p>
+              <span class="font-body text-body-sm text-on-surface-variant">Next 30m window</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Queue Pressure</span>
+              <p class="font-mono text-mono-lg text-warning tabular-nums">Moderate</p>
+              <span class="font-body text-body-sm text-on-surface-variant">12 waiting / 3 open</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Service Speed Trend</span>
+              <p class="font-mono text-mono-lg text-success tabular-nums">+6%</p>
+              <span class="font-body text-body-sm text-on-surface-variant">Faster vs. 08:00</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Priority Share</span>
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums">14%</p>
+              <span class="font-body text-body-sm text-on-surface-variant">20 of 142 visitors</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Fairness Monitor</span>
+              <p class="font-mono text-mono-lg text-primary tabular-nums">Healthy</p>
+              <span class="font-body text-body-sm text-on-surface-variant">Max streak 2 respected</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- FairFlow — Priority Fairness Engine -->
+        <section aria-label="FairFlow Priority Fairness Engine" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">FairFlow — Priority Fairness Engine</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Priority vs. regular balance, streak caps, and waiting-time aging (Sample Data)</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Fairness: 96% Healthy</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Priority vs Regular Distribution -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3">
+              <div class="flex justify-between items-baseline">
+                <span class="font-label text-label-md text-on-surface">Visitor Distribution</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">142 total</span>
+              </div>
+              <div class="h-3 rounded-full bg-surface-container overflow-hidden flex">
+                <div class="bg-warning h-full w-[14%]" title="Priority 14%"></div>
+                <div class="bg-primary h-full w-[86%]" title="Regular 86%"></div>
+              </div>
+              <div class="flex justify-between font-body text-body-sm">
+                <span class="text-on-surface">Priority: <strong class="font-mono">14% (20)</strong></span>
+                <span class="text-on-surface">Regular: <strong class="font-mono">86% (122)</strong></span>
+              </div>
+            </div>
+
+            <!-- Maximum Priority Streak -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3">
+              <div class="flex justify-between items-baseline">
+                <span class="font-label text-label-md text-on-surface">Max Priority Streak</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums">Cap: 2</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="h-2.5 rounded-full bg-warning"></div>
+                <div class="h-2.5 rounded-full bg-surface-container"></div>
+                <div class="h-2.5 rounded-full bg-primary"></div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Current streak: 1 priority, then 1 standard guaranteed.</p>
+            </div>
+
+            <!-- Waiting-Time Aging -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3">
+              <div class="flex justify-between items-baseline">
+                <span class="font-label text-label-md text-on-surface">Wait-Time Aging</span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">25m threshold</span>
+              </div>
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums">2 elevated</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Standard tokens waiting &gt;25m automatically gain next-turn protection.</p>
+            </div>
+          </div>
+
+          <!-- Sample Priority Scheduling Decisions -->
+          <div class="border border-outline-variant rounded-lg overflow-hidden">
+            <div class="bg-surface-container-low px-4 py-2.5 border-b border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Recent Priority Scheduling Decisions (Sample Log)</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">Authorized Audit</span>
+            </div>
+            <div class="divide-y divide-outline-variant font-body text-body-sm">
+              <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span><strong class="font-mono">P003</strong> placed ahead of <strong class="font-mono">A002</strong> — Senior Citizen rule (Streak 1/2)</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">Dr. Meera Nair · 09:48</span>
+              </div>
+              <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span><strong class="font-mono">A004</strong> aged &gt;25m — FairFlow protected standard slot</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">System Rule · 09:36</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row: Peak Hour Analysis + Wait Time Distribution -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <section aria-label="Peak hour analysis" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Peak-Hour Arrival Analysis</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Sample hourly token volume (08:00 – 17:00)</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary bg-primary-container px-2.5 py-1 rounded">Peak: 10:00–12:00</span>
+            </div>
+
+            <div class="grid grid-cols-9 gap-2 sm:gap-3 items-end h-44 pt-4 border-b border-outline-variant pb-2">
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full bg-secondary rounded-t h-[28%]"></div><span class="font-mono text-mono-sm text-on-surface-variant">8a</span></div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full bg-secondary rounded-t h-[56%]"></div><span class="font-mono text-mono-sm text-on-surface-variant">9a</span></div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full bg-primary rounded-t h-[86%]"></div><span class="font-mono text-mono-sm text-on-surface">10a</span></div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full bg-primary rounded-t h-[95%]"></div><span class="font-mono text-mono-sm text-on-surface">11a</span></div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full bg-secondary rounded-t h-[64%]"></div><span class="font-mono text-mono-sm text-on-surface-variant">12p</span></div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full bg-secondary rounded-t h-[40%]"></div><span class="font-mono text-mono-sm text-on-surface-variant">1p</span></div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full bg-secondary rounded-t h-[58%]"></div><span class="font-mono text-mono-sm text-on-surface-variant">2p</span></div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full bg-secondary rounded-t h-[74%]"></div><span class="font-mono text-mono-sm text-on-surface-variant">3p</span></div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full bg-secondary rounded-t h-[44%]"></div><span class="font-mono text-mono-sm text-on-surface-variant">4p</span></div>
+            </div>
+          </section>
+
+          <section aria-label="Waiting time distribution" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Waiting-Time Distribution</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Share of visitors by wait duration</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between font-body text-body-sm mb-1">
+                  <span class="text-on-surface">0 – 10 min</span>
+                  <span class="font-mono text-on-surface tabular-nums">52% (74)</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary w-[52%]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-body text-body-sm mb-1">
+                  <span class="text-on-surface">10 – 20 min</span>
+                  <span class="font-mono text-on-surface tabular-nums">36% (51)</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-secondary w-[36%]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-body text-body-sm mb-1">
+                  <span class="text-on-surface">20+ min</span>
+                  <span class="font-mono text-on-surface tabular-nums">12% (17)</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-warning w-[12%]"></div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Counter Performance Comparison Table -->
+        <section aria-label="Counter performance comparison" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+          <div class="p-5 border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Counter Performance Comparison</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Sample Data</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-on-surface-variant">Counter</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-on-surface-variant">Served</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-on-surface-variant">Avg Service</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-on-surface-variant">Avg Wait</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-on-surface-variant text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface">Counter 01 — General Consultation</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">68</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">4m 10s</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">12 min</td>
+                  <td class="px-5 py-3.5 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface">Counter 02 — Priority Desk</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">29</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">3m 45s</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">4 min</td>
+                  <td class="px-5 py-3.5 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface">Counter 03 — Diagnostics &amp; Lab</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">45</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">5m 05s</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">18 min</td>
+                  <td class="px-5 py-3.5 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const aside = document.getElementById('app-sidebar');
+      aside.classList.toggle('hidden');
+      aside.classList.toggle('fixed');
+      aside.classList.toggle('inset-y-0');
+      aside.classList.toggle('left-0');
+      aside.classList.toggle('z-40');
+      aside.classList.toggle('flex');
+      aside.classList.toggle('flex-col');
+      aside.classList.toggle('w-64');
+    }
+    function setRange(range, btn) {
+      document.querySelectorAll('.range-btn').forEach(b => {
+        b.className = 'range-btn px-3 py-1.5 rounded text-on-surface-variant font-label text-label-md hover:text-on-surface';
+      });
+      btn.className = 'range-btn px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md';
+      document.getElementById('stat-served').textContent = range === 'week' ? '918' : '142';
+      document.getElementById('stat-wait').textContent = range === 'week' ? '10.8m' : '11.4m';
+    }
+  </script>
+
+
+</body></html>
